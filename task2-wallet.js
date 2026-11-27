@@ -8,6 +8,7 @@
     wallet.money;           // 0
     wallet.add(100);        // 100 — метод возвращает новую сумму
     wallet.spend(30);       // 70
+           
     wallet.money = 1000000; // не работает: #money приватный, снаружи только чтение
     wallet.add(-5);         // ошибка: 'Сумма должна быть положительной'
     wallet.spend(1000);     // ошибка: 'Не хватает денег'
@@ -17,10 +18,33 @@
 'use strict';
 
 class Wallet {
-  // ваш код здесь
-}
+
+  #money = 0  ;
+  constructor(owner){
+    this.owner = owner
+  } 
+  get money () {
+    return this.#money
+  }
+  add(amount){
+    if(amount <= 0) throw new Error('Сумма должна быть положительной')
+      return this.#money += amount
+  }
+  spend(amount){  
+  if(this.#money < amount) throw new Error('Не хватает денег')
+      return this.#money -= amount
+
+  }
+
+
+} 
+
 
 // ===== Проверки — не меняйте код ниже =====
+
+
+
+
 const show = v => JSON.stringify(v, (k, x) => (x === undefined ? 'undefined' : x));
 
 function check(title, fn, expected) {

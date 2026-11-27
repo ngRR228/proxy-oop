@@ -19,6 +19,49 @@
 // ваш код здесь
 
 
+const playlist = {
+  tracks:[] , 
+
+  add(title , artist){
+   return this.tracks.push({title: title , artist: artist })
+  } ,
+
+  count(){
+    let countRes = 0
+    for(let i = 0;  i < this.tracks.length ; i++ ){
+      countRes++
+    }
+    return countRes
+  } ,
+
+  clear(){
+   return this.tracks = []
+  } , 
+
+  byArtist(artistName){
+    let resArr = []
+   for(const track of this.tracks){
+    if(track.artist === artistName) {
+      resArr.push(track.title)
+    } else {
+      console.log("[] — такого исполнителя нет")
+    }
+   }
+   return resArr
+  }
+
+
+}
+// playlist.add("Моя волна" , "Кино")
+// playlist.add("Моя волна" , "Кино")
+// playlist.add("Моя волна" , "Кино")
+// playlist.add("Моя волна" , "Кино")
+// playlist.add("Моя волна" , "Кино")
+// playlist.count()
+// playlist.byArtist("Кино")
+// playlist.byArtist("meow")
+// console.log(playlist.tracks);
+
 
 // ===== Проверки — не меняйте код ниже =====
 const show = v => JSON.stringify(v, (k, x) => (x === undefined ? 'undefined' : x));
